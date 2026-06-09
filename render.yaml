@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: marry-server
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/guestbook?offset=0&limit=1
+    envVars:
+      - key: ALLOW_ORIGIN
+        value: https://kimchiun.github.io
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /tmp/sql.db
+      - key: PORT
+        value: "8080"
